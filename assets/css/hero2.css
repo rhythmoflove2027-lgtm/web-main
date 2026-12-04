@@ -1,0 +1,248 @@
+/* =========================================================
+   Home hero — "The Rhythm of Love"
+   Editorial campaign layout. No invented imagery: a restrained
+   dark ground, one soft stage light, typography and the original
+   poster carry the page.
+
+   Real photography slot: save a genuine stage photograph as
+   assets/img/hero-stage.webp and add class "has-photo" to
+   <section class="rl-hero">. It is darkened automatically so the
+   type and poster stay legible.
+   ========================================================= */
+.rl-hero {
+  --midnight: #100d0c; --burgundy: #2a080f; --champagne: #d6b46b; --ivory: #f2ebdd; --rose: #c51e35;
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100svh; display: grid; align-items: center;
+  padding: clamp(96px, 13vh, 150px) 0 clamp(48px, 8vh, 100px);
+  background: var(--midnight); color: var(--ivory);
+}
+
+/* ---------- Background ---------- */
+.rl-scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* Concert photograph: "man singing in front of the crowd" by Nick Karvounis,
+   Unsplash (free Unsplash License). Shifted so the singer stands between the
+   text column and the poster; real red/amber stage light, lightly toned. */
+.rl-photo { position: absolute; top: 0; bottom: 0; left: 16%; right: 0; display: none; overflow: hidden; }
+.rl-photo::before { content: ""; position: absolute; inset: 0; background: url("../img/hero-stage.webp") 100% 40% / cover no-repeat;
+  filter: saturate(1.15) brightness(0.92) contrast(1.08); transform: scale(1.04); animation: rlPhotoIn 2.4s cubic-bezier(0.2, 0.7, 0, 1) forwards; }
+@keyframes rlPhotoIn { from { opacity: 0; transform: scale(1.1); } to { opacity: 1; transform: scale(1.04); } }
+.rl-hero.has-photo .rl-photo::before { animation: rlPhotoIn 2.4s cubic-bezier(0.2, 0.7, 0, 1) forwards, rlDrift 38s 2.4s ease-in-out infinite alternate; }
+@keyframes rlDrift { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.09) translate(-1.2%, -0.8%); } }
+.rl-hero.has-photo .rl-photo { display: block; }
+.rl-hero.has-photo .rl-photo::after { content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, #0d0a12 0%, rgba(13, 10, 18, 0.86) 20%, rgba(13, 10, 18, 0.42) 42%, transparent 56%, rgba(13, 10, 18, 0.35) 78%, rgba(13, 10, 18, 0.7) 100%),
+    linear-gradient(180deg, rgba(13, 10, 18, 0.7) 0%, transparent 20%, transparent 78%, rgba(13, 10, 18, 0.55) 100%); }
+/* Night colour grade: violet sky, magenta haze, warm stage light. Blended onto the real photo, nothing drawn. */
+.rl-hero.has-photo .rl-light {
+  mix-blend-mode: soft-light; opacity: 0.85;
+  -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 46%); mask-image: linear-gradient(90deg, transparent 18%, #000 46%);
+  background:
+    linear-gradient(180deg, #3b1a7a 0%, #6b1f6e 38%, #9a2a45 62%, #3a0f2a 100%); }
+/* keep the type area calm: a soft dark pool behind the headline and details */
+.rl-hero.has-photo .rl-scene::before { opacity: 1; mix-blend-mode: normal; background: radial-gradient(ellipse 48% 62% at 16% 52%, rgba(12, 8, 16, 0.72), transparent 75%); }
+.rl-hero.has-photo .rl-vignette {
+  background:
+    radial-gradient(ellipse 30% 38% at 54% 30%, rgba(255, 170, 90, 0.18), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 85% 8%, rgba(120, 80, 255, 0.22), transparent 70%),
+    radial-gradient(ellipse 35% 30% at 30% 5%, rgba(220, 60, 180, 0.16), transparent 70%),
+    radial-gradient(ellipse 130% 100% at 50% 40%, transparent 60%, rgba(20, 6, 26, 0.6) 100%); }
+/* one soft, static key light falling on the poster side, like a stage wash */
+.rl-light { position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 42% 58% at 76% 34%, rgba(214, 180, 107, 0.085), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 30% 110%, rgba(42, 8, 15, 0.9), transparent 70%); }
+.rl-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 130% 100% at 50% 40%, transparent 55%, rgba(42, 8, 15, 0.55) 100%); }
+
+/* ---------- Layout ---------- */
+.rl-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: clamp(48px, 7vw, 120px); align-items: center; }
+.rl-copy { max-width: 640px; }
+
+.rl-presenters { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(28px, 4.5vh, 44px); font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(242, 235, 221, 0.55); }
+.rl-presenters img { height: 30px; width: auto; }
+.rl-presenters .amp { font-family: var(--serif); font-style: italic; font-size: 1.15rem; letter-spacing: 0; text-transform: none; color: var(--ivory); }
+.rl-kicker { display: flex; align-items: center; gap: 14px; margin: 0 0 clamp(14px, 2.4vh, 22px); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--champagne); }
+.rl-kicker::before { content: ""; width: 40px; height: 1px; background: var(--champagne); opacity: 0.7; }
+
+/* ---------- Headline ---------- */
+.rl-title { margin: 0; font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif; font-weight: 500; color: var(--ivory); letter-spacing: -0.02em; line-height: 1; }
+.rl-title .l1, .rl-title .l2 { display: block; font-size: clamp(3.4rem, min(7.4vw, 11vh), 7.4rem); opacity: 0; animation: rlRise 1.1s cubic-bezier(0.2, 0.7, 0, 1) forwards; }
+.rl-title .l1 { animation-delay: 0.1s; }
+.rl-title .l2 { animation-delay: 0.22s; white-space: nowrap; padding-left: 0.08em; }
+.rl-title .of { font-style: italic; font-weight: 400; color: var(--rose); padding-right: 0.04em; }
+.rl-title .love { font-style: italic; font-weight: 500; }
+/* signature heart: small, quiet */
+.rl-heart { display: inline-block; width: 0.24em; height: 0.22em; margin-left: 0.14em; vertical-align: 0.12em; overflow: visible; transform-origin: 50% 60%; animation: rlBeat 1.58s 1.2s ease-in-out infinite; }
+.rl-heart path { fill: none; stroke: var(--rose); stroke-width: 7; stroke-linejoin: round; }
+@keyframes rlBeat { 0%, 40%, 100% { transform: scale(1); } 10% { transform: scale(1.12); } 20% { transform: scale(0.98); } 28% { transform: scale(1.06); } }
+@keyframes rlRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Heartbeat signature line ---------- */
+.rl-pulse { display: flex; align-items: center; gap: 10px; width: min(100%, 220px); margin: clamp(18px, 3vh, 26px) 0 0; opacity: 0; animation: rlRise 1s 0.5s forwards; }
+.rl-pulse svg { flex: 1; height: 24px; overflow: visible; }
+.rl-pulse path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.rl-pulse .base { stroke: rgba(197, 30, 53, 0.35); stroke-width: 1; }
+.rl-pulse .trace { stroke: var(--rose); stroke-width: 1.25; stroke-dasharray: 240 1000; stroke-dashoffset: 240; animation: rlTrace 4.7s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+@keyframes rlTrace { 0% { stroke-dashoffset: 240; opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { stroke-dashoffset: -1000; opacity: 0; } }
+.rl-pulse .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--rose); flex: none; }
+
+/* ---------- Copy ---------- */
+.rl-lede { max-width: 47ch; margin: clamp(20px, 3vh, 28px) 0 0; font-size: 1.06rem; line-height: 1.7; color: rgba(242, 235, 221, 0.7); opacity: 0; animation: rlRise 1s 0.6s forwards; }
+
+.rl-facts { display: flex; flex-wrap: nowrap; margin: clamp(26px, 4vh, 40px) 0 0; padding: clamp(16px, 2.4vh, 22px) 0 0; border-top: 1px solid rgba(242, 235, 221, 0.12); opacity: 0; animation: rlRise 1s 0.72s forwards; }
+.rl-facts > div { display: flex; gap: 12px; align-items: flex-start; padding: 0 clamp(14px, 1.8vw, 28px); border-left: 1px solid rgba(242, 235, 221, 0.12); }
+.rl-facts > div:first-child { padding-left: 0; border-left: 0; }
+.rl-facts svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--champagne); }
+.rl-facts dt { margin-bottom: 6px; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--champagne); }
+.rl-facts dd { margin: 0; font-size: 0.96rem; color: var(--ivory); white-space: nowrap; }
+
+.rl-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 28px; margin-top: clamp(26px, 4vh, 40px); opacity: 0; animation: rlRise 1s 0.84s forwards; }
+
+/* ---------- Poster: original artwork, unaltered ---------- */
+.rl-poster { justify-self: end; width: min(100%, 460px, 60vh); margin: 0; opacity: 0; animation: rlRise 1.2s 0.35s forwards; }
+.rl-poster .label { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--champagne); }
+.rl-poster .label::after { content: ""; flex: 1; height: 1px; background: rgba(214, 180, 107, 0.35); }
+.rl-poster .frame { padding: 7px; border: 1px solid rgba(214, 180, 107, 0.5); box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.7); }
+.rl-poster img { display: block; width: 100%; height: auto; }
+.rl-poster .note { margin: 14px 0 0; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(242, 235, 221, 0.45); text-align: right; }
+
+/* nav button on this page */
+
+/* countdown strip under the hero */
+.rl-strip { border-block: 1px solid var(--line); background: #0c0a09; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) { .rl-facts dd { white-space: normal; } }
+@media (max-width: 960px) {
+  .rl-grid { grid-template-columns: minmax(0, 1fr); gap: 64px; }
+  .rl-copy { max-width: none; }
+  .rl-poster { justify-self: center; width: min(100%, 460px); }
+  .rl-poster .note { text-align: center; }
+  .rl-photo { left: 0; }
+  .rl-photo::before { background-position: 52% 40%; }
+  .rl-hero.has-photo .rl-photo::after { background: linear-gradient(180deg, rgba(13, 10, 18, 0.55) 0%, rgba(13, 10, 18, 0.8) 45%, rgba(13, 10, 18, 0.94) 100%); }
+  .rl-light { background: radial-gradient(ellipse 80% 40% at 50% 85%, rgba(214, 180, 107, 0.06), transparent 70%), radial-gradient(ellipse 90% 40% at 30% 0%, rgba(42, 8, 15, 0.7), transparent 70%); }
+}
+@media (max-width: 560px) {
+  .rl-hero { padding-top: 104px; }
+  .rl-kicker { font-size: 0.64rem; letter-spacing: 0.24em; }
+  .rl-kicker::before { width: 24px; }
+  .rl-title .l1, .rl-title .l2 { font-size: clamp(3rem, 15vw, 4.2rem); }
+  .rl-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .rl-facts > div { padding: 0; border: 0; }
+  .rl-facts > div:nth-child(2) { grid-column: 1 / -1; order: 3; }
+  .rl-facts dd { white-space: normal; }
+  .rl-cta { flex-direction: column; align-items: stretch; gap: 14px; }
+  .rl-strip .hx-bar-in { grid-template-columns: 1fr; justify-items: start; gap: 10px; height: auto; padding: 14px 0; }
+  .rl-strip .hx-cd { white-space: normal; font-size: 0.74rem; }
+  .rl-strip #hx-wave { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rl-title .l1, .rl-title .l2, .rl-pulse, .rl-lede, .rl-facts, .rl-cta, .rl-poster { opacity: 1; animation: none; }
+  .rl-heart { animation: none; }
+  .rl-pulse .trace { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+}
+
+/* ---------- Refinements: lighting, readability, hover ---------- */
+/* Stage wash: a soft warm light that breathes slowly over the singer, like a follow spot */
+.rl-scene::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 22% 38% at 52% 34%, rgba(255, 170, 110, 0.16), transparent 70%);
+  mix-blend-mode: screen; animation: rlWash 9s ease-in-out infinite alternate; }
+@keyframes rlWash { from { opacity: 0.55; transform: translateX(-1.5%); } to { opacity: 1; transform: translateX(1.5%); } }
+/* A thin grain keeps the photo feeling filmic rather than digital */
+.rl-scene::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Readability: soft shadows lift type off the photo without brightening anything */
+.rl-title { text-shadow: 0 2px 30px rgba(0, 0, 0, 0.55); }
+.rl-lede { color: rgba(242, 235, 221, 0.82); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); }
+.rl-presenters, .rl-kicker, .rl-facts { text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6); }
+.rl-facts dd { font-weight: 500; }
+
+/* Buttons */
+
+/* Navigation */
+.site-header { transition: background 0.5s ease, border-color 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0, 1); }
+.nav-links a:not(.btn) { transition: color 0.3s ease; }
+.nav-links a:not(.btn)::after { background: var(--champagne, #d6b46b); height: 1px; bottom: -8px; }
+.nav-links a:not(.btn):hover { color: #f2ebdd; }
+.nav-logo img { transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0, 1); }
+.nav-logo:hover img { transform: scale(1.04); }
+
+/* Smooth scrolling lands sections below the fixed header */
+section[id], [id="tickets"] { scroll-margin-top: 84px; }
+
+/* Tickets footer under the price list */
+.tl-foot { --champagne: #d6b46b; --ivory: #f2ebdd; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 26px; }
+.tl-foot .sample-note { margin: 0; max-width: 60ch; }
+.tl-row:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-scene::after, .rl-hero.has-photo .rl-photo::before { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ===== Reference layout: text left · singer centre-right · original poster right ===== */
+.rl-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); }
+.rl-photo { left: 14%; }
+.rl-photo::before { background-position: 96% 40%; }
+/* Warm golden stage grade instead of violet */
+.rl-hero.has-photo .rl-light {
+  mix-blend-mode: soft-light; opacity: 0.9;
+  -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 46%); mask-image: linear-gradient(90deg, transparent 18%, #000 46%);
+  background: linear-gradient(180deg, #a86a1c 0%, #8a3a1c 40%, #6e1424 70%, #2a080f 100%); }
+.rl-hero.has-photo .rl-vignette {
+  background:
+    radial-gradient(ellipse 24% 40% at 52% 26%, rgba(255, 190, 110, 0.2), transparent 70%),
+    radial-gradient(ellipse 18% 34% at 40% 0%, rgba(255, 210, 140, 0.12), transparent 70%),
+    radial-gradient(ellipse 18% 34% at 64% 0%, rgba(255, 210, 140, 0.12), transparent 70%),
+    radial-gradient(ellipse 130% 100% at 50% 40%, transparent 58%, rgba(42, 8, 15, 0.7) 100%); }
+.rl-hero.has-photo .rl-photo::after {
+  background:
+    linear-gradient(90deg, #100d0c 0%, rgba(16, 13, 12, 0.86) 20%, rgba(16, 13, 12, 0.4) 42%, transparent 56%, rgba(16, 13, 12, 0.5) 78%, rgba(16, 13, 12, 0.8) 100%),
+    linear-gradient(180deg, rgba(16, 13, 12, 0.7) 0%, transparent 20%, transparent 74%, rgba(42, 8, 15, 0.6) 100%); }
+
+/* Poster: the original file, uncropped, thin gold frame + soft glow */
+.rl-poster { justify-self: end; width: min(100%, 420px, 58vh); margin: 0; opacity: 0; animation: rlRise 1.2s 0.4s forwards; position: relative; z-index: 1; }
+.rl-poster .frame { padding: 6px; border: 1px solid rgba(214, 180, 107, 0.7); background: rgba(16, 13, 12, 0.6); box-shadow: 0 0 0 1px rgba(214, 180, 107, 0.12), 0 0 32px rgba(214, 180, 107, 0.16), 0 40px 80px -24px rgba(0, 0, 0, 0.75); }
+.rl-poster img { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1350; object-fit: contain; }
+
+/* Red silk along the bottom corners and a few slow petals */
+.rl-silk { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 17%; z-index: 2; }
+.rl-petals { position: absolute; inset: 0; z-index: 2; overflow: hidden; }
+.rl-petals i { position: absolute; top: -4%; width: 12px; height: 8px; border-radius: 150% 0 150% 0; background: linear-gradient(135deg, #c43a4e, #6e0c1b); opacity: 0; animation: rlPetal linear infinite; }
+@keyframes rlPetal { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: 0.75; } 90% { opacity: 0.55; } 100% { transform: translate(70px, 108vh) rotate(420deg); opacity: 0; } }
+
+@media (max-width: 960px) {
+  .rl-grid { grid-template-columns: minmax(0, 1fr); }
+  .rl-photo { left: 0; }
+  .rl-photo::before { background-position: 52% 40%; }
+  .rl-poster { justify-self: center; width: min(100%, 420px); }
+  .rl-silk { height: 8%; }
+}
+@media (max-width: 560px) { .rl-petals { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rl-petals { display: none; } .rl-silk animate { display: none; } }@media (max-width: 960px) {
+  .rl-hero.has-photo .rl-photo::after { background: linear-gradient(180deg, rgba(16, 13, 12, 0.6) 0%, rgba(16, 13, 12, 0.84) 40%, rgba(16, 13, 12, 0.95) 100%); }
+  .rl-hero.has-photo .rl-light { opacity: 0.5; -webkit-mask-image: none; mask-image: none; }
+}
+/* ===== Background photo: "Singer Singing on Stage Beside Guitar Player and Bass Player",
+   Thibault Trillet, Pexels (free licence). Singer centre-right, crowd with raised hands
+   in the foreground. Cool stage light regraded to gold; no poster in the hero. ===== */
+.rl-grid { grid-template-columns: minmax(0, 1fr); }
+.rl-photo { left: 22%; }
+.rl-photo::before { background-position: 50% 60%; filter: sepia(0.9) saturate(2.1) hue-rotate(-14deg) brightness(0.82) contrast(1.12); }
+.rl-hero.has-photo .rl-light { opacity: 0.75; background: linear-gradient(180deg, #c08a2c 0%, #9a4a1e 45%, #6e1424 75%, #2a080f 100%); }
+.rl-hero.has-photo .rl-photo::after {
+  background:
+    linear-gradient(90deg, #100d0c 0%, rgba(16, 13, 12, 0.82) 14%, rgba(16, 13, 12, 0.35) 34%, transparent 50%, transparent 85%, rgba(16, 13, 12, 0.45) 100%),
+    linear-gradient(180deg, rgba(16, 13, 12, 0.65) 0%, transparent 18%, transparent 80%, rgba(42, 8, 15, 0.55) 100%); }
+@media (max-width: 960px) {
+  .rl-photo { left: 0; }
+  .rl-photo::before { background-position: 50% 60%; }
+}
+
+/* WebP first, high-quality JPG for any browser without WebP */
+.rl-photo::before {
+  background-image: url("../img/hero-stage.jpg");
+  background-image: image-set(url("../img/hero-stage.webp") type("image/webp"), url("../img/hero-stage.jpg") type("image/jpeg"));
+}

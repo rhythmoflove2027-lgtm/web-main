@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Organiser Dashboard — SJ STUDIOZ</title>
+  <link rel="icon" href="assets/img/sj-logo-red-square.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/typography.css">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap">
+  <link rel="stylesheet" href="assets/css/editorial.css">
+</head>
+<body class="admin">
+
+  <!-- Prototype gate only. Production uses real staff accounts (server-side auth, roles, 2FA). -->
+  <div class="gate" id="gate">
+    <form id="gate-form">
+      <img src="assets/img/sj-logo-gold.webp" alt="SJ STUDIOZ">
+      <h1 class="display" style="font-size:2rem">Organiser login</h1>
+      <input class="input" type="password" name="pin" placeholder="Passcode" autocomplete="current-password" required aria-label="Passcode">
+      <button class="btn btn-gold" type="submit">Enter dashboard</button>
+      <small class="muted">Prototype passcode: <b>sjstudioz</b></small>
+    </form>
+  </div>
+
+  <div class="dash" id="dash" hidden>
+    <aside class="side">
+      <img src="assets/img/sj-logo-gold.webp" alt="SJ STUDIOZ">
+      <button class="on" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Overview</button>
+      <button data-view="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v4a2 2 0 000 4v4H4v-4a2 2 0 000-4z"/></svg>Bookings</button>
+      <button data-view="checkin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 21h-4v-4"/></svg>Gate check-in</button>
+      <button data-view="customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0114 0M17 11a3 3 0 100-6M22 21a6 6 0 00-5-6"/></svg>Customers</button>
+      <div class="spacer"></div>
+      <small>Event: The Rhythm of Love<br>13 Feb 2027 · Kamarajar Arangam</small>
+      <button id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l-5-5 5-5M5 12h12"/></svg>Log out</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1 id="view-title">Overview</h1>
+          <span class="sub">The Rhythm of Love · <span class="live"><i></i>LIVE</span></span>
+        </div>
+        <div class="tools">
+          <button class="btn btn-ghost btn-sm" id="seed">Load sample data</button>
+          <button class="btn btn-ghost btn-sm" id="reset">Reset</button>
+          <a class="btn btn-gold btn-sm" href="book.html" target="_blank">Open booking page ↗</a>
+        </div>
+      </div>
+
+      <!-- OVERVIEW -->
+      <section class="view on" id="v-overview">
+        <div class="kpis" id="kpis"></div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Revenue per day</h3>
+            <p class="hint">Last 21 days · ₹ collected</p>
+            <div class="chart" id="chart-daily"></div>
+          </div>
+          <div class="card">
+            <h3>Seats sold by tier</h3>
+            <p class="hint">Sold of capacity</p>
+            <div class="hbars" id="tier-bars"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Latest bookings</h3>
+            <p class="hint">New bookings appear here instantly</p>
+            <div class="table-wrap"><table><thead><tr><th>Time</th><th>Booking</th><th>Customer</th><th>Seats</th><th>Amount</th><th>Via</th></tr></thead><tbody id="recent"></tbody></table></div>
+          </div>
+          <div class="card">
+            <h3>Bookings by channel</h3>
+            <p class="hint">Use ?utm_source= links to track promotions</p>
+            <div class="hbars" id="channel-bars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOOKINGS -->
+      <section class="view" id="v-bookings">
+        <div class="card">
+          <div class="filters">
+            <input class="input" id="b-search" placeholder="Search booking, name, phone, seat…" aria-label="Search bookings">
+            <button class="btn btn-ghost btn-sm" id="b-export">Export CSV</button>
+          </div>
+          <div class="table-wrap" style="max-height:70vh"><table><thead><tr><th>Booked</th><th>Booking ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Seats</th><th>Tickets</th><th>Amount</th><th>Payment</th><th>Checked in</th></tr></thead><tbody id="b-rows"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- CHECK-IN -->
+      <section class="view" id="v-checkin">
+        <div class="scan-grid">
+          <div class="card" style="display:grid;gap:14px">
+            <div class="scanner" id="scanner"><button class="btn btn-gold" id="cam-start">Start camera scanner</button></div>
+            <form id="manual" style="display:flex;gap:10px">
+              <input class="input" name="code" placeholder="Or type the 10-character ticket code" aria-label="Ticket code" autocomplete="off">
+              <button class="btn btn-gold" type="submit">Check</button>
+            </form>
+            <small class="muted" id="cam-note">Camera scanning works in Chrome on Android and desktop. A USB/Bluetooth QR scanner gun also works: click the code box and scan.</small>
+          </div>
+          <div style="display:grid;gap:18px;align-content:start">
+            <div class="scan-result" id="scan-result"><span class="big muted">READY</span><span class="muted">Scan a ticket QR</span></div>
+            <div class="card"><h3>Entry count</h3><p class="hint" id="entry-count"></p><div class="hbars" id="entry-bar"></div></div>
+            <div class="card"><h3>Recent scans</h3><div class="log" id="scan-log"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section class="view" id="v-customers">
+        <div class="card">
+          <div class="filters">
+            <input class="input" id="c-search" placeholder="Search name, phone, email…" aria-label="Search customers">
+            <label class="check" style="margin:0"><input type="checkbox" id="c-optin"> Marketing opt-in only</label>
+            <button class="btn btn-ghost btn-sm" id="c-export">Export CSV (for WhatsApp / email tools)</button>
+          </div>
+          <p class="hint" id="c-summary"></p>
+          <div class="table-wrap" style="max-height:70vh"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Orders</th><th>Tickets</th><th>Spend</th><th>Opt-in</th><th>Last booking</th></tr></thead><tbody id="c-rows"></tbody></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/platform.js"></script>
+  <script src="assets/js/tickets.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

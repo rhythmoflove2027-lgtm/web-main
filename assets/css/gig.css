@@ -1,0 +1,67 @@
+/* =========================================================
+   Title "The Rhythm of Love" (home hero + event page).
+   THE      — small spaced gold capitals (Space Grotesk)
+   Rhythm   — huge solid Clash Display
+   of Love  — bold red Syne "of" + solid Clash Display "Love" + glowing red heart
+   date tag — beneath "Love"
+   Nothing outside .rl-title.gig is styled here.
+   ========================================================= */
+.rl-title.gig {
+  position: relative; display: block; margin: 0;
+  font-family: "Clash Display", "Syne", "Helvetica Neue", Arial, sans-serif; font-weight: 700; color: #f2ebdd;
+  text-transform: none; letter-spacing: -0.035em; line-height: 0.92; text-shadow: none;
+  animation: none; opacity: 1;
+}
+.rl-title.gig > span { display: block; opacity: 0; animation: gigIn 0.9s cubic-bezier(0.2, 0.8, 0.1, 1) forwards; }
+
+.rl-title.gig .g-the {
+  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; font-weight: 600;
+  font-size: clamp(1rem, 1.8vw, 1.45rem); letter-spacing: 0.3em; text-transform: uppercase; color: #d6b46b;
+  line-height: 1; margin-bottom: 0.35em; animation-delay: 0.05s;
+}
+.rl-title.gig .g-rhythm { font-size: clamp(4rem, min(9.4vw, 15.5vh), 9.4rem); animation-delay: 0.12s; }
+
+.rl-title.gig .g-row { display: flex; align-items: center; flex-wrap: nowrap; animation-delay: 0.26s; }
+.rl-title.gig .g-of {
+  font-family: "Syne", "Clash Display", sans-serif; font-weight: 800; text-transform: lowercase; color: #c51e35;
+  font-size: clamp(2.2rem, min(5vw, 8.2vh), 5rem); letter-spacing: -0.02em; line-height: 1;
+  margin: 0.32em 0.18em 0 0; text-shadow: 0 0 22px rgba(197, 30, 53, 0.35);
+}
+.rl-title.gig .g-love {
+  display: inline-flex; align-items: center; gap: 0.16em;
+  font-size: clamp(4rem, min(9.4vw, 15.5vh), 9.4rem); color: #f2ebdd;
+}
+.rl-title.gig .g-love .rl-heart { width: 0.6em; height: 0.54em; margin: -0.1em 0 0; vertical-align: 0; flex: none; animation: rlBeat 1.58s 1.2s ease-in-out infinite; }
+.rl-title.gig .g-love .rl-heart { overflow: visible; filter: drop-shadow(0 0 12px rgba(197, 30, 53, 0.5)); }
+.rl-title.gig .g-love .rl-heart path { fill: #c51e35; stroke: none; filter: none !important; }
+
+/* date tag beneath "Love" */
+.rl-title.gig .g-date {
+  justify-self: start; width: max-content; margin: 0.9rem 0 0;
+  background: rgba(16, 13, 12, 0.72); color: #e3cd9f; border: 1px solid rgba(214, 180, 107, 0.55);
+  padding: 8px 14px 7px; font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; font-weight: 600;
+  font-size: 0.72rem; letter-spacing: 0.24em; line-height: 1; text-transform: uppercase;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  animation-name: gigFade; animation-delay: 0.6s;
+}
+@keyframes gigIn { from { opacity: 0; transform: translateY(0.25em); } to { opacity: 1; } }
+@keyframes gigFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rlBeat { 0%, 40%, 100% { transform: scale(1); } 10% { transform: scale(1.12); } 20% { transform: scale(0.98); } 28% { transform: scale(1.06); } }
+
+@media (max-width: 560px) {
+  .rl-title.gig .g-rhythm, .rl-title.gig .g-love { font-size: clamp(3rem, 17vw, 4.4rem); }
+  .rl-title.gig .g-of { font-size: clamp(1.7rem, 9vw, 2.4rem); }
+  .rl-title.gig .g-date { font-size: 0.62rem; }
+}
+@media (prefers-reduced-motion: reduce) { .rl-title.gig > span { opacity: 1; animation: none; } .rl-title.gig .rl-heart { animation: none; } }
+
+/* ===== Title artwork from the official poster (cut out, background removed) ===== */
+.rl-title.gig.art { line-height: 1; }
+.rl-title.gig.art .g-logo {
+  display: block; width: min(100%, 620px); height: auto; aspect-ratio: 620 / 295;
+  margin-left: -1.4%; filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55));
+  opacity: 0; animation: gigIn 1s 0.1s cubic-bezier(0.2, 0.8, 0.1, 1) forwards;
+}
+.rl-title.gig.art .g-date { margin-top: 0.6rem; }
+@media (max-width: 560px) { .rl-title.gig.art .g-logo { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .rl-title.gig.art .g-logo { opacity: 1; animation: none; } }

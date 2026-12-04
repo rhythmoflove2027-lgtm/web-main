@@ -1,0 +1,126 @@
+/* =========================================================
+   SJ STUDIOZ — global type system (loaded LAST on every page)
+
+   Clash Display  hero headings, big titles, brand text      (Fontshare)
+   Syne           section headings, expressive lines          (Google)
+   Space Grotesk  nav, buttons, labels, prices, concert/ticket titles (Google)
+   DM Sans        paragraphs, descriptions, footer            (Google)
+
+   Every component reads these variables, so changing a family here
+   changes it everywhere. Layout, colours and content are untouched.
+   ========================================================= */
+html body, html body.home, html body.theme-love, html body.admin {
+  --f-hero: "Clash Display", "Syne", "Helvetica Neue", Arial, sans-serif;
+  --f-section: "Syne", "Clash Display", "Helvetica Neue", Arial, sans-serif;
+  --f-ui: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* map every older variable onto the new system */
+  --font-display: var(--f-hero);
+  --serif: var(--f-hero);
+  --font-script: var(--f-section);
+  --font-body: var(--f-body);
+  --font-ui: var(--f-ui);
+  --mono: var(--f-ui);
+  --gig-display: var(--f-hero);
+  --gig-sans: var(--f-ui);
+  --gig-hand: var(--f-section);
+
+  font-family: var(--f-body); font-size: 16px; line-height: 1.65; letter-spacing: 0;
+  font-feature-settings: "ss01" on;
+}
+
+/* ---------- Body copy: DM Sans ---------- */
+p, li, dd, .lead, .muted, .rl-lede, .faq p, .footer-grid ul, .footer-bottom, .sample-note, .hint, td, .contact-line, .info-row,
+.service p, .feat p, .tstep p, .founder-card small {
+  font-family: var(--f-body);
+}
+.lead, .rl-lede { font-weight: 400; line-height: 1.68; letter-spacing: -0.003em; }
+.rl-lede { font-size: 1.08rem; }
+
+/* ---------- Hero / big titles: Clash Display ---------- */
+h1, .h1, .display.h1, .rl-title, .love-title, .book-head h1, .topbar h1, .intro-title, .wordmark, .heart-title .ht-text,
+.story-words h2, .gig-h2 .a2, .et-title, .ph-title, .copresenter .name {
+  font-family: var(--f-hero); font-style: normal;
+}
+.rl-title.gig { font-family: var(--f-hero); font-weight: 700; letter-spacing: -0.035em; line-height: 0.84; }
+.g-rhythm { font-weight: 700; font-size: clamp(4.2rem, min(10vw, 16vh), 9.8rem); }
+.g-love { font-weight: 600; letter-spacing: -0.03em; -webkit-text-stroke-width: 2px; }
+.g-of { font-family: var(--f-section); font-weight: 800; letter-spacing: -0.02em; text-transform: lowercase; font-size: clamp(2rem, min(3.8vw, 6vh), 3.6rem); }
+.g-the, .g-date { font-family: var(--f-ui); font-weight: 700; }
+.love-title .the, .love-title .rhythm, .love-title .love, .love-title .of { font-family: var(--f-hero); font-style: normal; letter-spacing: -0.03em; }
+.love-title .rhythm, .love-title .love { font-weight: 700; }
+.love-title .of { font-family: var(--f-section); font-weight: 800; font-size: clamp(2rem, 4.4vw, 3.6rem); margin-right: 0.2em; vertical-align: 0.1em; }
+.love-title .the { font-family: var(--f-ui); font-weight: 600; font-size: clamp(1rem, 1.8vw, 1.4rem); letter-spacing: 0.3em; }
+.book-head h1 { font-weight: 600; letter-spacing: -0.02em; word-spacing: 0.12em; font-size: clamp(2rem, 4vw, 3rem); }
+.book-head h1 .script, .et-title em, .ph-title em { font-family: var(--f-section); font-style: normal; font-weight: 800; font-size: 0.8em; }
+.intro-title .t1, .intro-title .t3 { font-family: var(--f-hero) !important; font-weight: 700; letter-spacing: -0.03em; font-style: normal; }
+.intro-title .t2 { font-family: var(--f-section) !important; font-weight: 800; font-style: normal; }
+.wordmark { font-weight: 700; letter-spacing: -0.04em; font-style: normal; }
+.story-words h2 { font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
+.story-words h2 em, .story-words .gold-text { font-family: var(--f-section); font-style: normal; font-weight: 800; }
+
+/* ---------- Section headings: Syne ---------- */
+h2, .h2, .display.h2, .section-head h2, .gig-h2 .a3 {
+  font-family: var(--f-section); font-style: normal; font-weight: 700; letter-spacing: -0.025em; line-height: 1.04;
+}
+.h2 { font-size: clamp(2.1rem, 4.4vw, 3.8rem); }
+.gold-text { font-style: normal; font-weight: 800; }
+.gig-h2 .a2 { font-weight: 700; letter-spacing: -0.035em; }
+.gig-h2 .a3 { font-weight: 800; letter-spacing: -0.02em; }
+.gig-h2 .a1 { font-family: var(--f-ui); font-weight: 600; }
+.script, [class*="script"] { font-family: var(--f-section); font-style: normal; font-weight: 800; }
+
+/* ---------- UI: Space Grotesk ---------- */
+h3, h4, h5,
+.nav-links a, .btn, .btn-link, .hx-sound, .sound-btn, .intro-skip, .intro-tag,
+.eyebrow, .rl-kicker, .rl-presenters, .rl-poster .label, .label, .chip, .badge, .copresenter .badge,
+.rl-facts dt, .rl-facts dd, .hx-facts dt, .hx-facts dd, .info-row small, .info-row b,
+.tl-name, .tl-name small, .tl-price, .tl-rows, .tl-avail, .tl-go, .tier .tname, .tier .tprice, .tier .trows, .tier .tleft,
+.flip, .cd-unit small, .hx-cd, .stat b, .kpi b, .kpi small, .total b, .sel-item, .summary h3, .steps li,
+.tier-filter button, .legend, .seat-tip, .stage-shape, .section-label, .et-grid small, .et-grid b, .et-code,
+.pay-method b, .pay-go, .side button, th, .pill, .live, .footer-grid h5, .service h3, .service .num, .tstep h4, .feat h4,
+.founder-card strong, .founder-sign .who, .frame-c.word, .marquee-item, .vmarquee .vtrack span, .partner-band .x,
+.field label, .check, .faq summary, .scan-result .big, .cd-unit, .ph-sum b, .tstep .n {
+  font-family: var(--f-ui); font-style: normal;
+}
+/* navigation */
+.nav-links a:not(.btn) { font-weight: 500; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+/* buttons */
+.btn, .btn-link { font-weight: 600; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
+html body .site-header .nav-links .btn-gold { font-weight: 600; font-size: 0.76rem; letter-spacing: 0.06em; }
+/* small labels */
+.eyebrow, .rl-kicker, .rl-presenters, .rl-poster .label, .rl-facts dt, .info-row small, .tl-name small, .footer-grid h5, .field label, .cd-unit small, .kpi small {
+  font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+}
+/* data: prices, dates, counts */
+.rl-facts dd { font-weight: 600; font-size: 1.12rem; letter-spacing: -0.01em; text-transform: none; line-height: 1.25; }
+.tl-name { font-weight: 600; letter-spacing: -0.02em; }
+.tl-price, .tier .tprice, .total b, .kpi b, .stat b { font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.flip { font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.hx-cd, .et-code { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.marquee-item, .vmarquee .vtrack span { font-weight: 600 !important; font-style: normal !important; letter-spacing: -0.02em; }
+.service h3, .tstep h4, .feat h4, .summary h3 { font-weight: 600; letter-spacing: -0.02em; }
+.frame-c.word { font-weight: 700; font-style: normal; letter-spacing: -0.02em; }
+.founder-sign .sig { font-family: var(--f-section); font-style: normal; font-weight: 800; letter-spacing: -0.02em; }
+.partner-band .x, .rl-presenters .amp, .hx-presenters .amp { font-family: var(--f-section); font-style: normal; font-weight: 700; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .nav-links a:not(.btn) { font-size: 1.05rem; letter-spacing: 0.04em; }
+}
+@media (max-width: 560px) {
+  .g-rhythm { font-size: clamp(2.8rem, 16vw, 4.2rem); }
+  .g-love { font-size: clamp(3.2rem, 18vw, 4.8rem); }
+  .h2 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  .rl-facts dd { font-size: 1rem; }
+}
+
+/* Date tag: refined, sits on the dark ground with a thin gold rule instead of a cream sticker */
+.rl-title.gig > .g-date {
+  justify-self: end; align-self: end; transform: translate(0, 0.9em); animation: gigFade 0.9s 0.6s both !important;
+  background: rgba(16, 13, 12, 0.72); color: #e3cd9f; border: 1px solid rgba(214, 180, 107, 0.55);
+  padding: 8px 14px 7px; font-family: var(--f-ui); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.24em;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+@media (max-width: 560px) { .rl-title.gig > .g-date { transform: translate(0, 1.6em); font-size: 0.62rem; } }
