@@ -197,6 +197,8 @@ export function Footer() {
             <li><a href="/terms" className="link-line">Terms &amp; Conditions</a></li>
             <li><a href="/privacy" className="link-line">Privacy Policy</a></li>
             <li><a href="/refunds" className="link-line">Cancellation &amp; Refunds</a></li>
+            <li><a href="/delivery" className="link-line">Ticket Delivery</a></li>
+            <li><a href="/contact" className="link-line">Contact Us</a></li>
             <li><a href="#faq" className="link-line">FAQ</a></li>
           </ul>
         </div>
