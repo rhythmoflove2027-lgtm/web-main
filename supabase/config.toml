@@ -1,0 +1,4 @@
+# Only the settings this project relies on. The booking function handles its own validation,
+# and Razorpay's webhook can't send a Supabase JWT, so JWT checks are off for it.
+[functions.booking]
+verify_jwt = false

@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Blender working files
+/scripts/blender/renders/
+/scripts/blender/render.log
+*.blend
+*.blend1
+!.env.example
+/scripts/blender/*.log
+/supabase/.temp/
