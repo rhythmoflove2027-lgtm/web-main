@@ -5,6 +5,8 @@ import { EVENT } from "@/lib/event";
 export type LegalSection = { id: string; title: string; body: ReactNode };
 
 export const LEGAL_LINKS = [
+  { href: "/about", label: "About Us" },
+  { href: "/pricing", label: "Ticket Prices" },
   { href: "/terms", label: "Terms & Conditions" },
   { href: "/refunds", label: "Cancellation & Refunds" },
   { href: "/delivery", label: "Ticket Delivery" },

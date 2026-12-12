@@ -194,6 +194,8 @@ export function Footer() {
         <div>
           <h4 className="eyebrow">Information</h4>
           <ul>
+            <li><a href="/about" className="link-line">About Us</a></li>
+            <li><a href="/pricing" className="link-line">Ticket Prices</a></li>
             <li><a href="/terms" className="link-line">Terms &amp; Conditions</a></li>
             <li><a href="/privacy" className="link-line">Privacy Policy</a></li>
             <li><a href="/refunds" className="link-line">Cancellation &amp; Refunds</a></li>

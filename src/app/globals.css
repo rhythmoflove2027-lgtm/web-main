@@ -3773,3 +3773,5 @@ img {
 .legal-body ol, .legal-toc ol { list-style: decimal; }
 .legal-toc li { margin: 0 0 6px; }
 .legal-toc ol { margin-top: 10px; }
+
+.legal-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
